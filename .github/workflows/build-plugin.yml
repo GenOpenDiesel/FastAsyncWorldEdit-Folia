@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
@@ -29,7 +29,7 @@ jobs:
 
       # Paper/Folia run with Mojang mappings -> use the "-Paper-" jar on Folia.
       - name: Upload Folia/Paper jar (Mojang-mapped, USE THIS ON FOLIA)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: FastAsyncWorldEdit-Paper-Folia
           path: worldedit-bukkit/build/libs/FastAsyncWorldEdit-Paper-*.jar
@@ -37,7 +37,7 @@ jobs:
 
       # Spigot/CraftBukkit only - will NOT load on a Mojang-mapped Folia server.
       - name: Upload Spigot jar (reobf, NOT for Folia)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: FastAsyncWorldEdit-Spigot
           path: worldedit-bukkit/build/libs/FastAsyncWorldEdit-Bukkit-*.jar
